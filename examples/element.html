@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reader</title>
+    <script type="module" src="node_modules/epub-lite/dist/element.js"></script>
+  </head>
+  <body>
+    <epub-viewer id="viewer" src="/book.epub" style="height: 80vh"></epub-viewer>
+    <button onclick="viewer.prev()">Previous</button>
+    <button onclick="viewer.next()">Next</button>
+    <button onclick="viewer.fontSize = '120%'">Larger text</button>
+  </body>
+</html>

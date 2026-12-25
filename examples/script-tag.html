@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reader</title>
+    <script src="node_modules/epub-lite/dist/epub.min.js"></script>
+  </head>
+  <body>
+    <div id="viewer" style="height: 80vh"></div>
+    <button id="previous">Previous</button>
+    <button id="next">Next</button>
+    <button id="larger">Larger text</button>
+
+    <script>
+      const book = ePub("/book.epub");
+      const rendition = book.renderTo("viewer", { width: "100%", height: "100%" });
+      rendition.display();
+
+      document.getElementById("previous").onclick = () => rendition.prev();
+      document.getElementById("next").onclick = () => rendition.next();
+      document.getElementById("larger").onclick = () => rendition.themes.fontSize("120%");
+    </script>
+  </body>
+</html>

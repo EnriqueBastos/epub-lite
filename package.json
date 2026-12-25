@@ -1,0 +1,92 @@
+{
+  "name": "epub-lite",
+  "version": "0.1.0",
+  "description": "Fast, small, zero-dependency EPUB reader for the browser. API-compatible with epub.js, works with any framework.",
+  "keywords": [
+    "epub",
+    "epub.js",
+    "epubjs",
+    "ebook",
+    "reader",
+    "web-component",
+    "react",
+    "vue",
+    "svelte",
+    "angular",
+    "solid"
+  ],
+  "license": "BSD-2-Clause",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EnriqueBastos/epub-lite.git"
+  },
+  "homepage": "https://github.com/EnriqueBastos/epub-lite#readme",
+  "bugs": "https://github.com/EnriqueBastos/epub-lite/issues",
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/element.cjs",
+    "./dist/epub.min.js"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "unpkg": "./dist/epub.min.js",
+  "jsdelivr": "./dist/epub.min.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/types/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./element": {
+      "import": {
+        "types": "./dist/types/element.d.ts",
+        "default": "./dist/element.js"
+      },
+      "require": {
+        "types": "./dist/types/element.d.cts",
+        "default": "./dist/element.cjs"
+      }
+    },
+    "./types/*": {
+      "types": "./dist/types/*.d.ts"
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "element": [
+        "./dist/types/element.d.ts"
+      ],
+      "types/*": [
+        "./dist/types/*"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && playwright test",
+    "bench": "node scripts/bench.mjs",
+    "compare": "node scripts/compare.mjs",
+    "size": "node scripts/size.mjs",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm run build && npm run size -- --check && playwright test test/compat/package.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "epubjs": "0.3.93",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
